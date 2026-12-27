@@ -1,0 +1,90 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "webora/accordion",
+	"title": "Accordion",
+	"category": "webora-blocks",
+	"icon": "list-view",
+	"description": "Collapsible items built on native details elements, with optional FAQ structured data.",
+	"keywords": [ "faq", "toggle", "collapse", "details" ],
+	"textdomain": "webora-blocks",
+	"attributes": {
+		"single": { "type": "boolean", "default": true },
+		"icon": {
+			"type": "string",
+			"enum": [ "chevron", "plus", "none" ],
+			"default": "chevron"
+		},
+		"iconPosition": {
+			"type": "string",
+			"enum": [ "end", "start" ],
+			"default": "end"
+		},
+		"faq": { "type": "boolean", "default": false },
+		"wbStyle": {
+			"type": "object",
+			"default": {
+				"version": 1,
+				"values": {
+					"display": { "desktop": "flex" },
+					"flexDirection": { "desktop": "column" },
+					"gap": { "desktop": { "row": "8px", "column": "8px" } }
+				}
+			}
+		},
+		"wbPreset": { "type": "string", "default": "" }
+	},
+	"providesContext": {
+		"webora/accordionIcon": "icon",
+		"webora/accordionIconPosition": "iconPosition",
+		"webora/accordionSingle": "single",
+		"webora/accordionFaq": "faq"
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": [ "wide", "full" ],
+		"html": false,
+		"webora": {
+			"parts": {
+				"item": {
+					"label": "Items",
+					"selector": " > .wp-block-webora-accordion-item",
+					"states": {
+						"hover": " > .wp-block-webora-accordion-item:hover",
+						"open": " > .wp-block-webora-accordion-item[open]"
+					},
+					"panels": [ "color", "border", "spacing" ]
+				},
+				"header": {
+					"label": "Headers",
+					"selector": " > .wp-block-webora-accordion-item > .wp-block-webora-accordion-item__header",
+					"states": {
+						"hover": " > .wp-block-webora-accordion-item > .wp-block-webora-accordion-item__header:hover",
+						"focus": " > .wp-block-webora-accordion-item > .wp-block-webora-accordion-item__header:focus-visible",
+						"open": " > .wp-block-webora-accordion-item[open] > .wp-block-webora-accordion-item__header"
+					},
+					"panels": [ "typography", "color", "spacing", "border" ]
+				},
+				"icon": {
+					"label": "Icons",
+					"selector": " > .wp-block-webora-accordion-item > .wp-block-webora-accordion-item__header > .wb-accordion__icon",
+					"states": {
+						"hover": " > .wp-block-webora-accordion-item > .wp-block-webora-accordion-item__header:hover > .wb-accordion__icon",
+						"open": " > .wp-block-webora-accordion-item[open] > .wp-block-webora-accordion-item__header > .wb-accordion__icon"
+					},
+					"panels": [ "icon", "color" ]
+				},
+				"content": {
+					"label": "Content",
+					"selector": " > .wp-block-webora-accordion-item > .wp-block-webora-accordion-item__content",
+					"states": {},
+					"panels": [ "typography", "color", "spacing" ]
+				}
+			}
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css"
+}

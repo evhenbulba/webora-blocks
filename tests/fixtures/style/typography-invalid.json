@@ -1,0 +1,17 @@
+{
+  "description": "Invalid typography values never reach the CSS",
+  "input": {
+    "version": 1,
+    "values": {
+      "fontFamily": { "desktop": "Arial" },
+      "fontSize": { "desktop": "var:preset|spacing|40" },
+      "fontWeight": { "desktop": "bold" },
+      "lineHeight": { "desktop": 9 },
+      "color": { "desktop": "red" },
+      "letterSpacing": { "desktop": "1px;}" },
+      "linkColor": { "desktop": "javascript:alert(1)" },
+      "textAlign": { "desktop": "middle" }
+    }
+  },
+  "expected": []
+}

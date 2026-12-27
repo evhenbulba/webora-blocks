@@ -1,0 +1,83 @@
+// Hidden until entered only when scripts run and motion is welcome; the
+// failsafe shows blocks after 3 s if the script never ran.
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+
+	.wb-has-entrance:not(.is-entered) {
+		opacity: calc(1 - var(--wb-enter-hide, 0));
+		animation: wb-enter-failsafe 0s 3s forwards;
+	}
+
+	.wb-enter-js .wb-has-entrance:not(.is-entered) {
+		animation: none;
+	}
+
+	.wb-has-entrance.is-entered {
+		animation:
+			var(--wb-enter-name, none) var(--wb-enter-duration, 600ms)
+			var(--wb-enter-easing, ease-out) var(--wb-enter-delay, 0ms) both;
+	}
+}
+
+// Keyframes set only the start: blocks animate to their own opacity and
+// transform.
+@keyframes wb-enter-failsafe {
+
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes wb-enter-fade {
+
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes wb-enter-fade-up {
+
+	from {
+		opacity: 0;
+		transform: translateY(var(--wb-enter-distance, 32px));
+	}
+}
+
+@keyframes wb-enter-fade-down {
+
+	from {
+		opacity: 0;
+		transform: translateY(calc(-1 * var(--wb-enter-distance, 32px)));
+	}
+}
+
+@keyframes wb-enter-fade-left {
+
+	from {
+		opacity: 0;
+		transform: translateX(var(--wb-enter-distance, 32px));
+	}
+}
+
+@keyframes wb-enter-fade-right {
+
+	from {
+		opacity: 0;
+		transform: translateX(calc(-1 * var(--wb-enter-distance, 32px)));
+	}
+}
+
+@keyframes wb-enter-zoom-in {
+
+	from {
+		opacity: 0;
+		transform: scale(0.9);
+	}
+}
+
+@keyframes wb-enter-zoom-out {
+
+	from {
+		opacity: 0;
+		transform: scale(1.1);
+	}
+}

@@ -1,0 +1,18 @@
+{
+  "description": "Transform, filter and image values are replaced as a whole",
+  "preset": { "version": 1, "values": {
+    "transform": { "desktop": { "rotate": 10, "scale": 1.2 } },
+    "filter": { "desktop": { "blur": 4 } },
+    "backgroundImage": { "desktop": { "id": 1, "url": "https://example.com/a.jpg" } }
+  } },
+  "style": { "version": 1, "values": {
+    "transform": { "desktop": { "scale": 0.9 } },
+    "filter": { "desktop": { "grayscale": 100 } },
+    "backgroundImage": { "desktop": { "id": 2, "url": "https://example.com/b.jpg" } }
+  } },
+  "expected": { "version": 1, "values": {
+    "transform": { "desktop": { "scale": 0.9 } },
+    "filter": { "desktop": { "grayscale": 100 } },
+    "backgroundImage": { "desktop": { "id": 2, "url": "https://example.com/b.jpg" } }
+  } }
+}

@@ -1,0 +1,32 @@
+{
+  "description": "Transform, filter, transition, image and svg targets, hover effects",
+  "input": {
+    "version": 1,
+    "values": {
+      "transform": { "desktop": { "scale": 1.1, "rotate": "-5", "translateX": "10px" } },
+      "filter": { "desktop": { "grayscale": 100, "blur": "2" } },
+      "opacity": { "desktop": 0.8 },
+      "transition": { "desktop": 300 },
+      "aspectRatio": { "desktop": "16 / 9" },
+      "objectFit": { "desktop": "cover" },
+      "objectPosition": { "desktop": "top" },
+      "imageTransform": { "desktop": { "scale": 1 } },
+      "strokeWidth": { "desktop": 1.5 }
+    },
+    "states": {
+      "hover": {
+        "transform": { "desktop": { "scale": 1.05 } },
+        "opacity": { "desktop": 1 },
+        "imageTransform": { "desktop": { "scale": 1.2 } },
+        "imageFilter": { "desktop": { "grayscale": 0 } }
+      }
+    }
+  },
+  "expected": [
+    "{{selector}}{transform:translate(10px, 0) rotate(-5deg) scale(1.1);filter:blur(2px) grayscale(100%);opacity:0.8;transition:color 300ms, background-color 300ms, border-color 300ms, box-shadow 300ms, transform 300ms, filter 300ms, opacity 300ms;}",
+    "{{selector}} img{aspect-ratio:16/9;object-fit:cover;object-position:top;transform:scale(1);}",
+    "{{selector}} svg{stroke-width:1.5;}",
+    "{{selector}}:hover{transform:scale(1.05);opacity:1;}",
+    "{{selector}}:hover img{transform:scale(1.2);filter:grayscale(0%);}"
+  ]
+}

@@ -1,0 +1,20 @@
+// The title field looks like the tab label on the site.
+.wb-tabs__tab textarea {
+	width: auto;
+	min-width: 4ch;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	line-height: inherit;
+	resize: none;
+	field-sizing: content;
+}
+
+.wb-tabs__add {
+	flex: none;
+	align-self: center;
+}

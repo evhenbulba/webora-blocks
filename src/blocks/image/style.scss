@@ -1,0 +1,23 @@
+// The figure clips zoom and rounded corners; the image inherits the figure's
+// transition so one Transition control drives both.
+:where(.wp-block-webora-image) {
+	margin: 0;
+	overflow: hidden;
+	transition:
+		transform 0.3s,
+		filter 0.3s;
+}
+
+:where(.wp-block-webora-image) img {
+	display: block;
+	width: 100%;
+	height: auto;
+	transition: inherit;
+}
+
+// A linked image is a block box so its focus ring is drawn inside the
+// figure, which clips overflow.
+:where(.wp-block-webora-image__link) {
+	display: block;
+	outline-offset: -2px;
+}

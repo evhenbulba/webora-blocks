@@ -1,0 +1,63 @@
+.wb-library {
+
+	.wb-library__layout {
+		display: grid;
+		grid-template-columns: 220px 1fr;
+		gap: 24px;
+	}
+
+	.wb-library__categories {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.wb-library__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+		gap: 24px;
+		margin: 16px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.wb-library__item {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		margin: 0;
+	}
+
+	.wb-library__preview {
+		height: 240px;
+		overflow: hidden;
+		border: 1px solid #e0e0e0;
+		border-radius: 4px;
+		background: #f0f0f0;
+		// Decorative: clicks go to the insert button over the card.
+		pointer-events: none;
+	}
+
+	// The insert button covers the card, so the whole card is one target.
+	.wb-library__insert {
+		position: absolute;
+		z-index: 1;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border-radius: 4px;
+	}
+
+	.wb-library__insert:hover ~ .wb-library__title,
+	.wb-library__insert:focus-visible ~ .wb-library__title {
+		text-decoration: underline;
+	}
+}
+
+@media (max-width: 782px) {
+
+	.wb-library .wb-library__layout {
+		grid-template-columns: 1fr;
+	}
+}

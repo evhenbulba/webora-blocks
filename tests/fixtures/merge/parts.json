@@ -1,0 +1,20 @@
+{
+  "description": "Parts merge by name like the root; a part only in the preset is kept",
+  "preset": { "version": 1, "parts": {
+    "header": {
+      "values": { "padding": { "desktop": { "top": "8px", "bottom": "8px" } } },
+      "states": { "open": { "color": { "desktop": "#000000" } } }
+    },
+    "icon": { "values": { "color": { "desktop": "#111111" } } }
+  } },
+  "style": { "version": 1, "parts": {
+    "header": { "values": { "padding": { "desktop": { "top": "16px" } } } }
+  } },
+  "expected": { "version": 1, "parts": {
+    "header": {
+      "values": { "padding": { "desktop": { "top": "16px", "bottom": "8px" } } },
+      "states": { "open": { "color": { "desktop": "#000000" } } }
+    },
+    "icon": { "values": { "color": { "desktop": "#111111" } } }
+  } }
+}

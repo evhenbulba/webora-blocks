@@ -1,0 +1,6 @@
+/* Tailwind for the settings screen only: prefixed (wb:*), no preflight,
+   classes generated from files in this folder. */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(wb);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(wb) source(none);
+@source "./";

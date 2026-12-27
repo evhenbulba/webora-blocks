@@ -1,0 +1,19 @@
+{
+  "description": "Invalid values and injection attempts never reach the CSS",
+  "input": {
+    "version": 1,
+    "values": {
+      "padding": { "desktop": { "top": "10px;}</style><script>alert(1)</script>", "bottom": "5px" } },
+      "backgroundColor": { "desktop": "red;background:url(javascript:alert(1))" },
+      "backgroundImage": { "desktop": { "url": "javascript:alert(1)" } },
+      "width": { "desktop": "100" },
+      "display": { "desktop": "table" },
+      "gridTemplateColumns": { "desktop": "repeat(3, 1fr) expression(alert(1))" },
+      "unknownProp": { "desktop": "x" },
+      "minHeight": { "desktop": "50vh", "widescreen": "10px" }
+    }
+  },
+  "expected": [
+    "{{selector}}{min-height:50vh;padding-bottom:5px;}"
+  ]
+}

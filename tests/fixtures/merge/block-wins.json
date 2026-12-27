@@ -1,0 +1,6 @@
+{
+  "description": "A block value replaces the preset value of the same device; other devices and properties are kept",
+  "preset": { "version": 1, "values": { "color": { "desktop": "#000000", "mobile": "#111111" }, "fontSize": { "desktop": "20px" } } },
+  "style": { "version": 1, "values": { "color": { "desktop": "#ffffff" }, "fontWeight": { "desktop": "700" } } },
+  "expected": { "version": 1, "values": { "color": { "desktop": "#ffffff", "mobile": "#111111" }, "fontSize": { "desktop": "20px" }, "fontWeight": { "desktop": "700" } } }
+}

@@ -1,0 +1,75 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "webora/slider",
+	"title": "Slider",
+	"category": "webora-blocks",
+	"icon": "slides",
+	"description": "Carousel of slides made of any blocks, with arrows, dots and autoplay.",
+	"keywords": [ "carousel", "slider", "slides", "testimonials" ],
+	"textdomain": "webora-blocks",
+	"attributes": {
+		"label": { "type": "string", "default": "" },
+		"arrows": {
+			"type": "string",
+			"enum": [ "sides", "below", "none" ],
+			"default": "sides"
+		},
+		"dots": { "type": "boolean", "default": true },
+		"loop": { "type": "boolean", "default": true },
+		"autoplay": { "type": "boolean", "default": false },
+		"interval": { "type": "number", "default": 5000 },
+		"wbStyle": {
+			"type": "object",
+			"default": {
+				"version": 1,
+				"values": {
+					"slidesPerView": { "desktop": 3, "tablet": 2, "mobile": 1 },
+					"slideGap": { "desktop": "24px", "mobile": "16px" }
+				}
+			}
+		},
+		"wbPreset": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": [ "wide", "full" ],
+		"html": false,
+		"webora": {
+			"parts": {
+				"slide": {
+					"label": "Slides",
+					"selector": " > .wb-slider__track > .wp-block-webora-slide",
+					"states": {
+						"hover": " > .wb-slider__track > .wp-block-webora-slide:hover"
+					},
+					"panels": [ "color", "border", "spacing" ]
+				},
+				"arrow": {
+					"label": "Arrows",
+					"selector": " .wb-slider__arrow",
+					"states": {
+						"hover": " .wb-slider__arrow:hover",
+						"focus": " .wb-slider__arrow:focus-visible"
+					},
+					"panels": [ "icon", "color", "border", "spacing" ]
+				},
+				"dot": {
+					"label": "Dots",
+					"selector": " .wb-slider__dot",
+					"states": {
+						"hover": " .wb-slider__dot:hover",
+						"focus": " .wb-slider__dot:focus-visible",
+						"active": " .wb-slider__dot[aria-current=\"true\"]"
+					},
+					"panels": [ "color", "border", "size" ]
+				}
+			}
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js"
+}

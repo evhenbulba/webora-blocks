@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "webora/image",
+	"title": "Advanced Image",
+	"category": "webora-blocks",
+	"icon": "format-image",
+	"description": "Image with responsive sizing, cropping, hover effects, caption and link.",
+	"keywords": [ "image", "photo", "picture" ],
+	"textdomain": "webora-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"id": { "type": "number" },
+		"url": {
+			"type": "string",
+			"source": "attribute",
+			"selector": "img",
+			"attribute": "src"
+		},
+		"alt": {
+			"type": "string",
+			"source": "attribute",
+			"selector": "img",
+			"attribute": "alt",
+			"default": ""
+		},
+		"width": { "type": "number" },
+		"height": { "type": "number" },
+		"sizeSlug": { "type": "string", "default": "large" },
+		"caption": {
+			"type": "rich-text",
+			"source": "rich-text",
+			"selector": "figcaption"
+		},
+		"href": {
+			"type": "string",
+			"source": "attribute",
+			"selector": "figure > a",
+			"attribute": "href"
+		},
+		"linkTarget": {
+			"type": "string",
+			"source": "attribute",
+			"selector": "figure > a",
+			"attribute": "target"
+		},
+		"rel": {
+			"type": "string",
+			"source": "attribute",
+			"selector": "figure > a",
+			"attribute": "rel"
+		},
+		"lightbox": { "type": "boolean", "default": false },
+		"wbDynamic": { "type": "object", "default": {} },
+		"wbStyle": { "type": "object", "default": {} },
+		"wbPreset": { "type": "string", "default": "" }
+	},
+	"supports": { "anchor": true, "className": true, "html": false },
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

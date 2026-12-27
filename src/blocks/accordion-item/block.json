@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "webora/accordion-item",
+	"title": "Accordion Item",
+	"category": "webora-blocks",
+	"icon": "arrow-down-alt2",
+	"description": "One collapsible item of an accordion.",
+	"parent": [ "webora/accordion" ],
+	"textdomain": "webora-blocks",
+	"usesContext": [
+		"webora/accordionIcon",
+		"webora/accordionIconPosition",
+		"webora/accordionSingle",
+		"webora/accordionFaq"
+	],
+	"attributes": {
+		"title": {
+			"type": "string",
+			"source": "html",
+			"selector": ".wp-block-webora-accordion-item__title",
+			"default": ""
+		},
+		"open": { "type": "boolean", "default": false },
+		"wbStyle": { "type": "object", "default": {} },
+		"wbPreset": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"html": false,
+		"reusable": false
+	}
+}

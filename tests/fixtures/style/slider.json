@@ -1,0 +1,15 @@
+{
+  "description": "Slides per view and slide gap compile to custom properties per device",
+  "input": {
+    "version": 1,
+    "values": {
+      "slidesPerView": { "desktop": 3, "tablet": 2, "mobile": 1 },
+      "slideGap": { "desktop": "var:preset|spacing|40", "mobile": "16px" }
+    }
+  },
+  "expected": [
+    "{{selector}}{--wb-slides:3;--wb-slide-gap:var(--wp--preset--spacing--40);}",
+    "@media (max-width: 1024px){{{selector}}{--wb-slides:2;}}",
+    "@media (max-width: 767px){{{selector}}{--wb-slides:1;--wb-slide-gap:16px;}}"
+  ]
+}

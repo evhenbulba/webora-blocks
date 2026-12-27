@@ -1,0 +1,6 @@
+{
+  "description": "An entrance value of the block replaces the preset value as a whole",
+  "preset": { "version": 1, "values": { "entrance": { "desktop": { "effect": "zoom-in", "duration": 900 }, "mobile": { "effect": "none" } } } },
+  "style": { "version": 1, "values": { "entrance": { "desktop": { "effect": "fade" } } } },
+  "expected": { "version": 1, "values": { "entrance": { "desktop": { "effect": "fade" }, "mobile": { "effect": "none" } } } }
+}
