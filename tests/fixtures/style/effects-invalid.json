@@ -1,0 +1,18 @@
+{
+  "description": "Invalid effect values never reach the CSS",
+  "input": {
+    "version": 1,
+    "values": {
+      "transform": { "desktop": { "scale": 5, "rotate": "x", "translateX": "10", "skew": "10deg" } },
+      "filter": { "desktop": { "blur": 100, "invert": 100 } },
+      "transition": { "desktop": 5000 },
+      "opacity": { "desktop": 2 },
+      "aspectRatio": { "desktop": "16:9" },
+      "objectFit": { "desktop": "stretch" },
+      "strokeWidth": { "desktop": 10 },
+      "imageTransform": { "desktop": "scale(2)" },
+      "imageFilter": { "desktop": { "grayscale": "url(x)" } }
+    }
+  },
+  "expected": []
+}

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "webora/spacer",
+	"title": "Advanced Spacer",
+	"category": "webora-blocks",
+	"icon": "image-flip-vertical",
+	"description": "Empty space with a height per device.",
+	"keywords": [ "space", "gap" ],
+	"textdomain": "webora-blocks",
+	"attributes": {
+		"wbStyle": { "type": "object", "default": {} },
+		"wbPreset": { "type": "string", "default": "" }
+	},
+	"supports": { "anchor": true, "className": true, "html": false }
+}

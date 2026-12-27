@@ -1,0 +1,15 @@
+{
+  "description": "when conditions of a part read the part's own values",
+  "parts": { "list": { "selector": " > .list", "states": {} } },
+  "input": {
+    "version": 1,
+    "values": { "display": { "desktop": "grid" } },
+    "parts": {
+      "list": { "values": { "display": { "desktop": "flex" }, "justifyContent": { "desktop": "center" }, "gridTemplateColumns": { "desktop": "1fr" } } }
+    }
+  },
+  "expected": [
+    "{{selector}}{display:grid;}",
+    "{{selector}} > .list{display:flex;justify-content:center;}"
+  ]
+}

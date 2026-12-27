@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint:js
+      - run: npm run lint:css
+      - run: npm run test:js
+      - run: npm run build
+      - run: npm run plugin-zip
+      - run: node scripts/check-zip.js webora-blocks.zip
+
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '7.4', '8.3' ]
+        wp: [ '6.6', 'latest' ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Configure wp-env for the matrix
+        run: |
+          if [ "${{ matrix.wp }}" = "latest" ]; then CORE=null; else CORE="\"WordPress/WordPress#${{ matrix.wp }}\""; fi
+          printf '{ "core": %s, "phpVersion": "%s" }\n' "$CORE" "${{ matrix.php }}" > .wp-env.override.json
+      - run: npm run wp-env start
+      - run: npm run composer -- install --no-interaction
+      - run: npm run lint:php
+      - run: npm run test:php
+      - name: WP-CLI design commands
+        run: |
+          wp() { npm run --silent wp-env -- run cli --env-cwd=wp-content/plugins/webora-blocks wp "$@"; }
+          wp webora-blocks design export design-smoke.json
+          wp webora-blocks design import design-smoke.json --dry-run
+          wp webora-blocks design import design-smoke.json --yes
+          # Importing the same file again finds nothing new.
+          if wp webora-blocks design import design-smoke.json --dry-run --format=json | grep -q '"status": "new"'; then exit 1; fi
+          # Parts are left out only when WP-CLI accepts the flags.
+          wp webora-blocks design export design-smoke.json --force --no-tokens --no-presets --no-icons
+          if grep -qE '"(tokens|presets|icons)":' design-smoke.json; then exit 1; fi
+          wp webora-blocks design export design-smoke.json --force --no-breakpoints
+          if grep -q '"breakpoints":' design-smoke.json; then exit 1; fi
+          rm -f design-smoke.json
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run wp-env start
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-artifacts
+          path: artifacts

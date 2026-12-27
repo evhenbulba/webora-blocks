@@ -1,0 +1,26 @@
+// The editor has no view script: show the controls so their styles are visible.
+.wp-block-webora-slider.is-editor-preview > .wb-slider__controls {
+	display: flex;
+}
+
+.wb-slider__icon {
+	display: inline-flex;
+}
+
+.wb-slider__add {
+	display: flex;
+	margin: 12px auto 0;
+}
+
+// A Loop Builder in the editor: its cards in one row, one slide wide each.
+.wp-block-webora-slider .wb-slider__track > .wp-block-webora-loop {
+	display: flex;
+	flex: 0 0 100%;
+	gap: var(--wb-slide-gap);
+
+	> .wb-loop__item {
+		flex: 0 0 calc((100% - (var(--wb-slides) - 1) * var(--wb-slide-gap)) / var(--wb-slides));
+		min-width: 0;
+		scroll-snap-align: start;
+	}
+}

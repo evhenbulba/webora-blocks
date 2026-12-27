@@ -1,0 +1,15 @@
+{
+  "description": "Sides merge by key; border sides also merge by part",
+  "preset": { "version": 1, "values": {
+    "padding": { "desktop": { "top": "8px", "bottom": "8px" } },
+    "border": { "desktop": { "top": { "width": "2px", "style": "solid", "color": "#000000" }, "bottom": { "width": "1px" } } }
+  } },
+  "style": { "version": 1, "values": {
+    "padding": { "desktop": { "top": "16px", "left": "4px" } },
+    "border": { "desktop": { "top": { "color": "#ff0000" } } }
+  } },
+  "expected": { "version": 1, "values": {
+    "padding": { "desktop": { "top": "16px", "bottom": "8px", "left": "4px" } },
+    "border": { "desktop": { "top": { "width": "2px", "style": "solid", "color": "#ff0000" }, "bottom": { "width": "1px" } } }
+  } }
+}

@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "webora/text",
+	"title": "Advanced Text",
+	"category": "webora-blocks",
+	"icon": "editor-paragraph",
+	"description": "Paragraph with responsive typography, colors and spacing.",
+	"keywords": [ "paragraph", "text" ],
+	"textdomain": "webora-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"content": {
+			"type": "rich-text",
+			"source": "rich-text",
+			"selector": "p"
+		},
+		"wbDynamic": { "type": "object", "default": {} },
+		"wbStyle": { "type": "object", "default": {} },
+		"wbPreset": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"html": false,
+		"splitting": true
+	}
+}

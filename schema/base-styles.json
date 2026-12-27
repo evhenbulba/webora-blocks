@@ -1,0 +1,140 @@
+{
+  "webora/button": [
+    {
+      "modifier": ".is-style-outline",
+      "style": {
+        "values": {
+          "backgroundColor": {
+            "desktop": "transparent"
+          },
+          "border": {
+            "desktop": {
+              "top": {
+                "width": "2px",
+                "style": "solid",
+                "color": "currentColor"
+              },
+              "right": {
+                "width": "2px",
+                "style": "solid",
+                "color": "currentColor"
+              },
+              "bottom": {
+                "width": "2px",
+                "style": "solid",
+                "color": "currentColor"
+              },
+              "left": {
+                "width": "2px",
+                "style": "solid",
+                "color": "currentColor"
+              }
+            }
+          },
+          "color": {
+            "desktop": "currentColor"
+          }
+        }
+      }
+    },
+    {
+      "modifier": ".has-size-small",
+      "style": {
+        "values": {
+          "padding": {
+            "desktop": {
+              "top": "0.5em",
+              "right": "1em",
+              "bottom": "0.5em",
+              "left": "1em"
+            }
+          },
+          "fontSize": {
+            "desktop": "0.875em"
+          }
+        }
+      }
+    },
+    {
+      "modifier": ".has-size-large",
+      "style": {
+        "values": {
+          "padding": {
+            "desktop": {
+              "top": "1em",
+              "right": "2em",
+              "bottom": "1em",
+              "left": "2em"
+            }
+          },
+          "fontSize": {
+            "desktop": "1.25em"
+          }
+        }
+      }
+    }
+  ],
+  "webora/spacer": [
+    {
+      "modifier": "",
+      "style": {
+        "values": {
+          "height": {
+            "desktop": "50px"
+          }
+        }
+      }
+    }
+  ],
+  "webora/divider": [
+    {
+      "modifier": "",
+      "style": {
+        "values": {
+          "width": {
+            "desktop": "100%"
+          },
+          "height": {
+            "desktop": "0"
+          },
+          "border": {
+            "desktop": {
+              "top": {
+                "width": "1px",
+                "style": "solid",
+                "color": "currentColor"
+              },
+              "right": {
+                "width": "0"
+              },
+              "bottom": {
+                "width": "0"
+              },
+              "left": {
+                "width": "0"
+              }
+            }
+          },
+          "backgroundColor": {
+            "desktop": "transparent"
+          },
+          "color": {
+            "desktop": "currentColor"
+          }
+        }
+      }
+    }
+  ],
+  "webora/icon": [
+    {
+      "modifier": "",
+      "style": {
+        "values": {
+          "color": {
+            "desktop": "currentColor"
+          }
+        }
+      }
+    }
+  ]
+}

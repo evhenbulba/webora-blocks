@@ -1,0 +1,17 @@
+{
+  "description": "Item placement and number formatting",
+  "input": {
+    "version": 1,
+    "values": {
+      "flexGrow": { "desktop": "1" },
+      "order": { "desktop": -2 },
+      "gridColumn": { "desktop": 2 },
+      "gridRow": { "desktop": "full" },
+      "overlayOpacity": { "desktop": 0.3333 }
+    }
+  },
+  "expected": [
+    "{{selector}}{flex-grow:1;order:-2;grid-column:span 2;grid-row:1 / -1;}",
+    "{{selector}}::before{opacity:0.333;}"
+  ]
+}

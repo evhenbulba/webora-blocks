@@ -1,0 +1,32 @@
+{
+  "description": "Parts compile after the root with their own selectors and states; undeclared parts and states and overlay properties are skipped",
+  "parts": {
+    "header": {
+      "selector": " > .item > .header",
+      "states": { "hover": " > .item > .header:hover", "open": " > .item[open] > .header" }
+    }
+  },
+  "input": {
+    "version": 1,
+    "values": { "color": { "desktop": "#000000" } },
+    "parts": {
+      "header": {
+        "values": {
+          "padding": { "desktop": { "top": "16px" }, "mobile": { "top": "8px" } },
+          "overlayColor": { "desktop": "#000000" }
+        },
+        "states": {
+          "open": { "color": { "desktop": "#ff0000" } },
+          "focus": { "color": { "desktop": "#00ff00" } }
+        }
+      },
+      "unknown": { "values": { "color": { "desktop": "#0000ff" } } }
+    }
+  },
+  "expected": [
+    "{{selector}}{color:#000000;}",
+    "{{selector}} > .item > .header{padding-top:16px;}",
+    "{{selector}} > .item[open] > .header{color:#ff0000;}",
+    "@media (max-width: 767px){{{selector}} > .item > .header{padding-top:8px;}}"
+  ]
+}

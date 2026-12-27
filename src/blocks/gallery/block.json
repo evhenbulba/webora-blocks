@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "webora/gallery",
+	"title": "Advanced Gallery",
+	"category": "webora-blocks",
+	"icon": "format-gallery",
+	"description": "Grid of Advanced Images with responsive columns, shared cropping and a lightbox.",
+	"keywords": [ "gallery", "images", "photos", "lightbox" ],
+	"textdomain": "webora-blocks",
+	"attributes": {
+		"lightbox": { "type": "boolean", "default": false },
+		"wbStyle": {
+			"type": "object",
+			"default": {
+				"version": 1,
+				"values": {
+					"display": { "desktop": "grid" },
+					"gridTemplateColumns": {
+						"desktop": "repeat(3, 1fr)",
+						"mobile": "repeat(2, 1fr)"
+					},
+					"gap": { "desktop": { "row": "16px", "column": "16px" } }
+				}
+			}
+		},
+		"wbPreset": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": [ "wide", "full" ],
+		"html": false
+	}
+}

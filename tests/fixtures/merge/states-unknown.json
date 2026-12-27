@@ -1,0 +1,9 @@
+{
+  "description": "States merge per state; unknown properties and keys from both sides are kept",
+  "preset": { "version": 1, "values": { "futureProp": { "desktop": "x" } }, "states": { "hover": { "backgroundColor": { "desktop": "#000000" } } } },
+  "style": { "version": 1, "futureKey": true, "states": { "hover": { "color": { "desktop": "#ffffff" } }, "focus": { "color": { "desktop": "#0000ff" } } } },
+  "expected": { "version": 1, "futureKey": true, "values": { "futureProp": { "desktop": "x" } }, "states": {
+    "hover": { "backgroundColor": { "desktop": "#000000" }, "color": { "desktop": "#ffffff" } },
+    "focus": { "color": { "desktop": "#0000ff" } }
+  } }
+}

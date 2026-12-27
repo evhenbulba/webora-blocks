@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "webora/loop",
+	"title": "Loop Builder",
+	"category": "webora-blocks",
+	"icon": "grid-view",
+	"description": "Posts from a query, each shown with a card template made of Webora blocks.",
+	"keywords": [ "query", "posts", "loop", "list", "cards" ],
+	"textdomain": "webora-blocks",
+	"usesContext": [ "postId", "webora/asSlides" ],
+	"attributes": {
+		"queryId": { "type": "number" },
+		"query": {
+			"type": "object",
+			"default": {
+				"inherit": false,
+				"postType": "post",
+				"perPage": 6,
+				"orderBy": "date",
+				"order": "desc",
+				"terms": {},
+				"author": 0,
+				"offset": 0,
+				"excludeCurrent": false,
+				"sticky": "ignore"
+			}
+		},
+		"pagination": {
+			"type": "string",
+			"enum": [ "none", "numbers", "prev-next", "load-more" ],
+			"default": "none"
+		},
+		"emptyText": { "type": "string", "default": "" },
+		"moreText": { "type": "string", "default": "" },
+		"wbStyle": {
+			"type": "object",
+			"default": {
+				"version": 1,
+				"values": {
+					"display": { "desktop": "grid" },
+					"gridTemplateColumns": {
+						"desktop": "repeat(3, 1fr)",
+						"tablet": "repeat(2, 1fr)",
+						"mobile": "1fr"
+					},
+					"gap": { "desktop": { "row": "24px", "column": "24px" } }
+				}
+			}
+		},
+		"wbPreset": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": [ "wide", "full" ],
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

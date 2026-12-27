@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "webora/heading",
+	"title": "Advanced Heading",
+	"category": "webora-blocks",
+	"icon": "heading",
+	"description": "Heading with responsive typography, colors and spacing.",
+	"keywords": [ "title", "heading" ],
+	"textdomain": "webora-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"content": {
+			"type": "rich-text",
+			"source": "rich-text",
+			"selector": "h1,h2,h3,h4,h5,h6,p,div,span"
+		},
+		"level": { "type": "integer", "default": 2 },
+		"tagName": {
+			"type": "string",
+			"enum": [ "", "p", "div", "span" ],
+			"default": ""
+		},
+		"wbDynamic": { "type": "object", "default": {} },
+		"wbStyle": { "type": "object", "default": {} },
+		"wbPreset": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"html": false,
+		"splitting": true
+	}
+}

@@ -1,0 +1,9 @@
+{
+  "block": "webora/button",
+  "root": ".wp-block-webora-button",
+  "expected": [
+    ":root :where(.wp-block-webora-button.is-style-outline){background-color:transparent;border-top-width:2px;border-top-style:solid;border-top-color:currentcolor;border-right-width:2px;border-right-style:solid;border-right-color:currentcolor;border-bottom-width:2px;border-bottom-style:solid;border-bottom-color:currentcolor;border-left-width:2px;border-left-style:solid;border-left-color:currentcolor;color:currentcolor;}",
+    ":root :where(.wp-block-webora-button.has-size-small){padding-top:0.5em;padding-right:1em;padding-bottom:0.5em;padding-left:1em;font-size:0.875em;}",
+    ":root :where(.wp-block-webora-button.has-size-large){padding-top:1em;padding-right:2em;padding-bottom:1em;padding-left:2em;font-size:1.25em;}"
+  ]
+}
