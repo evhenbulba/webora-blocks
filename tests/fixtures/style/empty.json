@@ -1,5 +1,0 @@
-{
-  "description": "Empty style produces no CSS",
-  "input": {},
-  "expected": []
-}

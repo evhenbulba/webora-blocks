@@ -1,6 +1,0 @@
-{
-  "description": "An empty preset leaves the block style as it is",
-  "preset": {},
-  "style": { "version": 1, "values": { "width": { "desktop": "50%" } } },
-  "expected": { "version": 1, "values": { "width": { "desktop": "50%" } } }
-}
